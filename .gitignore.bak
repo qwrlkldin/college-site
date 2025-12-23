@@ -1,0 +1,24 @@
+﻿# Django
+*.pyc
+*~
+__pycache__/
+*.log
+
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project - ТЕК db.sqlite3 және media қалтасын елемеу
+db.sqlite3
+media/
