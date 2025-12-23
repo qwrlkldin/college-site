@@ -1,0 +1,79 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block content %}
+<div id="content-main">
+
+    <div class="welcome-message">
+        <h2>👋 Қош келдіңіз, {{ request.user.get_full_name|default:request.user.username }}!</h2>
+        <p>Колледж басқару панеліне қош келдіңіз. Мұнда сіз студенттерді, группаларды және клубтарды басқара аласыз.</p>
+    </div>
+
+    <div class="college-stats">
+        <div class="stat-card">
+            <h3>👥 Барлық студенттер</h3>
+            <div class="stat-number">{{ student_count }}</div>
+            <p>колледжде оқиды</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>🏫 Группалар</h3>
+            <div class="stat-number">{{ group_count }}</div>
+            <p>әртүрлі группа</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>🎭 Клубтар</h3>
+            <div class="stat-number">{{ club_count }}</div>
+            <p>белсенді клуб</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>📊 Орташа жасы</h3>
+            <div class="stat-number">{{ average_age|floatformat:1 }}</div>
+            <p>студенттердің жасы</p>
+        </div>
+    </div>
+
+    {% if app_list %}
+        {% for app in app_list %}
+            <div class="app-{{ app.app_label }} module">
+                <table>
+                    <caption>
+                        <a href="{{ app.app_url }}" class="section" title="{% blocktrans with name=app.name %}Models in the {{ name }} application{% endblocktrans %}">
+                            {{ app.name }}
+                        </a>
+                    </caption>
+                    {% for model in app.models %}
+                        <tr class="model-{{ model.object_name|lower }}">
+                            {% if model.admin_url %}
+                                <th scope="row"><a href="{{ model.admin_url }}">{{ model.name }}</a></th>
+                            {% else %}
+                                <th scope="row">{{ model.name }}</th>
+                            {% endif %}
+
+                            {% if model.add_url %}
+                                <td><a href="{{ model.add_url }}" class="addlink">{% trans 'Add' %}</a></td>
+                            {% else %}
+                                <td>&nbsp;</td>
+                            {% endif %}
+
+                            {% if model.admin_url %}
+                                {% if model.view_only %}
+                                    <td><a href="{{ model.admin_url }}" class="viewlink">{% trans 'View' %}</a></td>
+                                {% else %}
+                                    <td><a href="{{ model.admin_url }}" class="changelink">{% trans 'Change' %}</a></td>
+                                {% endif %}
+                            {% else %}
+                                <td>&nbsp;</td>
+                            {% endif %}
+                        </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>{% trans "You don't have permission to view or edit anything." %}</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Студенттер тізімі</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .profile-btn {
+            padding: 10px 20px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .logout-btn {
+            padding: 10px 20px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .students-table {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .table-header {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 80px 100px 1fr 150px 200px;
+            gap: 15px;
+            font-weight: bold;
+        }
+
+        .student-row {
+            display: grid;
+            grid-template-columns: 80px 100px 1fr 150px 200px;
+            gap: 15px;
+            padding: 20px;
+            border-bottom: 1px solid #ecf0f1;
+            align-items: center;
+        }
+
+        .student-row:hover {
+            background: #f8f9fa;
+        }
+
+        .student-photo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .actions a {
+            margin-right: 10px;
+            color: #2980b9;
+            font-weight: 600;
+            text-decoration: none;
+            padding: 5px 10px;
+            border: 1px solid #2980b9;
+            border-radius: 4px;
+        }
+
+        .actions a:hover {
+            background: #2980b9;
+            color: white;
+        }
+
+        .add-btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #2ecc71;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .add-btn:hover {
+            background: #27ae60;
+        }
+
+        .empty-message {
+            padding: 40px;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🎓 Студенттер тізімі</h1>
+    </div>
+
+    <div class="top-bar">
+        <div>
+            <a href="{% url 'profile' %}" class="profile-btn">👤 Профиль</a>
+        </div>
+        <div>
+            <form method="post" action="{% url 'logout' %}" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="logout-btn">🚪 Шығу</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="students-table">
+        <div class="table-header">
+            <div>ID</div>
+            <div>Фото</div>
+            <div>Аты-жөні</div>
+            <div>Группа</div>
+            <div>Әрекеттер</div>
+        </div>
+
+        {% if students %}
+            {% for student in students %}
+                <div class="student-row">
+                    <div>#{{ student.id }}</div>
+                    <div>
+                        {% if student.photo %}
+                            <img src="{{ student.photo.url }}" alt="Фото" class="student-photo">
+                        {% else %}
+                            <img src="https://via.placeholder.com/60" alt="Фото жоқ" class="student-photo">
+                        {% endif %}
+                    </div>
+                    <div>
+                        <strong>{{ student.last_name }} {{ student.first_name }}</strong><br>
+                        <small>Жасы: {{ student.age }}</small>
+                    </div>
+                    <div>
+                        {% if student.group %}
+                            {{ student.group.name }}
+                        {% else %}
+                            Группа тағайындалмаған
+                        {% endif %}
+                    </div>
+                    <div class="actions">
+                        <a href="{% url 'student_detail' student.id %}">Көру</a>
+                        <a href="{% url 'edit_student' student.id %}">Өзгерту</a>
+                        <a href="{% url 'delete_student' student.id %}"
+                           onclick="return confirm('Сіз шынымен жойғыңыз келе ме?')">Жою</a>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-message">
+                📭 Студенттер табылмады
+            </div>
+        {% endif %}
+    </div>
+
+    <a class="add-btn" href="{% url 'add_student' %}">+ Жаңа студент қосу</a>
+</div>
+</body>
+</html>

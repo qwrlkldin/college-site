@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Добавить студента</title>
+</head>
+
+<body>
+    <h1>Добавить студента</h1>
+    <style>
+      body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+    </style>
+
+    <form method="POST">
+        {% csrf_token %}
+        Имя: <input type="text" name="first_name"><br><br>
+        Фамилия: <input type="text" name="last_name"><br><br>
+        Возраст: <input type="number" name="age"><br><br>
+        <label>Группа:</label>
+<select name="group" required>
+    <option value="">-- Группаны таңда --</option>
+    {% for group in groups %}
+        <option value="{{ group.id }}">{{ group.name }}</option>
+    {% endfor %}
+</select>
+<br><br>
+
+         Фото: <input type="file" name="photo"><br><br>
+        <button type="submit">Сохранить</button>
+    </form>
+
+
+</body>
+</html>

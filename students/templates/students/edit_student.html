@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактировать студента</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        form input[type="text"],
+        form input[type="number"] {
+            width: 100%;
+            padding: 12px 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        form button {
+            width: 100%;
+            padding: 12px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        form button:hover {
+            background: #2980b9;
+        }
+
+        .back-btn {
+            display: block;
+            margin: 20px auto 0 auto;
+            padding: 10px 18px;
+            background: #95a5a6;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .back-btn:hover {
+            background: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Редактировать студента</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="first_name" value="{{ student.first_name }}" placeholder="Имя">
+        <input type="text" name="last_name" value="{{ student.last_name }}" placeholder="Фамилия">
+        <input type="number" name="age" value="{{ student.age }}" placeholder="Возраст">
+        <select name="group">
+    {% for group in groups %}
+        <option value="{{ group.id }}"
+            {% if group == student.group %}selected{% endif %}>
+            {{ group.name }}
+        </option>
+    {% endfor %}
+</select>
+
+        <button type="submit">Сохранить</button>
+    </form>
+
+    <a class="back-btn" href="{% url 'student_list' %}">Назад к списку</a>
+</div>
+
+</body>
+</html>
